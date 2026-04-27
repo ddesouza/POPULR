@@ -1,50 +1,79 @@
-# Welcome to your Expo app 👋
+Heatmap Platform
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A real-time venue intelligence platform that ranks nearby hotspots using live location signals, AWS serverless infrastructure, and a mobile-first React Native experience.
 
-## Get started
+Overview
 
-1. Install dependencies
+Heatmap is a location-aware application designed to help users discover which venues are actively trending in real time.
 
-   ```bash
-   npm install
-   ```
+By combining live user presence, venue entry/exit tracking, and dynamic scoring algorithms, the platform surfaces the most active nearby locations—creating a smarter alternative to static review apps or outdated popularity lists.
 
-2. Start the app
+This project demonstrates full-stack product development across cloud infrastructure, real-time analytics, and cross-platform mobile delivery.
 
-   ```bash
-   npx expo start
-   ```
+Features
+Real-time venue rankings
+Displays nearby hotspots based on live activity signals
+Live user presence tracking
+Continuously ingests user location pings
+Dynamic popularity scoring
+Calculates venue momentum using entries, exits, and occupancy
+Authentication
+Secure user sign-in with Supabase Auth
+Venue detail pages
+Live-updating metrics and trend explanations
+Cross-platform support
+Built with React Native + Expo for iOS, Android, and Web
+Tech Stack
+Frontend
+React Native
+Expo
+TypeScript
+Expo Router
+Backend
+AWS Lambda
+Amazon API Gateway
+Amazon DynamoDB
+Amazon EventBridge
+AWS CDK
 
-In the output, you'll find options to open the app in a
+Architecture
+Mobile Client
+   ↓
+API Gateway
+   ↓
+Lambda Functions
+   ↓
+DynamoDB Tables
+   ↓
+Scheduled Aggregation via EventBridge
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+Core Data Flow
+User logs in
+App requests location permissions
+Client sends periodic location pings
+Backend assigns user to nearby venue
+Aggregation job updates venue metrics
+Frontend polls rankings and updates UI in real time
+Authentication & Data
+Supabase Auth
+Real-time session handling
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+Project Goals
+Build an MVP for real-time social discovery
+Demonstrate scalable serverless architecture
+Create a production-ready mobile experience
+Validate live venue ranking as a consumer product
 
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Current Status
+Authentication complete
+Real-time ranking system operational
+Venue detail views implemented
+End-to-end infrastructure deployed
+MVP functional for live testing
+Future Enhancements
+WebSocket-based live updates
+Personalized recommendations
+Push notifications for venue surges
+Category filters (clubs, lounges, bars)
+Map-based visualization
+Admin analytics dashboard
